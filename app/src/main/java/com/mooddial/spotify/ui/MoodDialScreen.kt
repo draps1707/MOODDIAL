@@ -210,7 +210,6 @@ private fun DashboardScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp),
         contentPadding = PaddingValues(bottom = 28.dp)
     ) {
-        // Smart Time-of-Day Hero Card
         item {
             val rec = state.recommendedMood
             Box(
@@ -261,7 +260,6 @@ private fun DashboardScreen(
             }
         }
 
-        // Status / Error Banner
         if (state.isLoading || !state.statusMessage.isNullOrBlank() || !state.errorMessage.isNullOrBlank()) {
             item {
                 Row(
@@ -285,7 +283,6 @@ private fun DashboardScreen(
             }
         }
 
-        // 2x3 Mood Grid
         item {
             Text("Pick Any Mood", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.White)
         }
@@ -306,7 +303,6 @@ private fun DashboardScreen(
             }
         }
 
-        // Batch Refresh for Samsung Modes & Routines
         item {
             OutlinedButton(
                 onClick = onRefreshAll,
@@ -322,7 +318,6 @@ private fun DashboardScreen(
             }
         }
 
-        // Recently Curated Tracks Preview
         if (state.lastTracks.isNotEmpty()) {
             item {
                 Row(
